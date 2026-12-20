@@ -36,7 +36,7 @@ TEST_CASE("Syntax errors") {
   alphabet sigma;
   std::vector<std::string> tests = {
     "F", "F(p U)", "p || q &&", "(p && q", "(", "F(p - q)", "F(p -)", 
-    "F({so\\}me\\\\th\\ing})",
+    "F({so\\}me\\\\th\\ing})", "{", "{a", "p & {a", "{a\\}",
     "F(p(x,))", "x = 1000000000000000000000", "x = 1.", "x x", "x % 1",
     "exists . p", "exists x y z +", "exists x . (x =)", "p(x",
     "x + y * = x", "F(-)", "next x", "next(x x", "wnext x", "wnext(x x",
