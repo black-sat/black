@@ -352,7 +352,7 @@ namespace black_internal
 
     std::vector<var_decl> vars;
     while(
-      !peek() || 
+      peek() && 
       peek()->data<token::punctuation>() != token::punctuation::dot
     ) {
       bool paren = false;
