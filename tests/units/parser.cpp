@@ -137,7 +137,8 @@ TEST_CASE("Roundtrip of parser and pretty-printer")
     (x + y) * z > 0, -x == y,
     W(p, q), M(p, q), x < y, x <= y, 
     x + 0 == x, x * 1 == x,
-    next(prev(x)) == x, next(wprev(x)) == x
+    next(prev(x)) == x, next(wprev(x)) == x,
+    x == 0.00001, x == 1e16
   };
 
   for(formula f : tests) {

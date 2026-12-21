@@ -30,6 +30,8 @@
 
 #include <fmt/format.h>
 
+#include <charconv>
+
 namespace black_internal::logic
 {
 
@@ -346,7 +348,12 @@ namespace black_internal::logic
         return fmt::format("{}", value);
       },
       [](real, double value) {
-        std::string s = fmt::format("{}", value);
+        // Longest fixed-notation double: "-0." and 324 decimal places (327 chars).
+        char buf[400];
+        auto r = std::to_chars(
+          buf, buf + sizeof(buf), value, std::chars_format::fixed
+        );
+        std::string s(buf, r.ptr);
         if(s.find('.') == std::string::npos)
           s += ".0";
         return s;
