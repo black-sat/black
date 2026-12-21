@@ -469,6 +469,11 @@ namespace black_internal::lexer_details
     std::string id;
     
     while(_stream.peek() != '}') {
+      if(!_stream.good()) {
+        _error("Unterminated raw identifier");
+        return {};
+      }
+
       char c = (char)_stream.peek();
       
       if(c == '\\') {
